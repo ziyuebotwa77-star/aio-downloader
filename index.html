@@ -30,7 +30,7 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    overflow-x: hidden; /* Cegah layar geser ke kanan */
+    overflow-x: hidden;
   }
   
   .box { 
@@ -45,27 +45,16 @@
 
   /* --- HEADER BRANDING IQBALDEV --- */
   .brand-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 24px;
-    border-bottom: 2px dashed var(--ln);
-    padding-bottom: 16px;
-    flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 24px; border-bottom: 2px dashed var(--ln); padding-bottom: 16px; flex-wrap: wrap;
   }
   .brand-left { display: flex; align-items: center; gap: 12px; }
-  
   .avatar {
-    width: 46px; height: 46px;
-    background: var(--ac); color: #fff;
-    border: var(--bd); box-shadow: var(--sh-sm);
-    display: grid; place-items: center;
-    font: 700 18px 'JetBrains Mono', monospace;
-    overflow: hidden;
+    width: 46px; height: 46px; background: var(--ac); color: #fff;
+    border: var(--bd); box-shadow: var(--sh-sm); display: grid; place-items: center;
+    font: 700 18px 'JetBrains Mono', monospace; overflow: hidden;
   }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  
   .brand-name {
     display: flex; align-items: center; gap: 6px;
     font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.5px;
@@ -73,10 +62,8 @@
   .vf { width: 18px; height: 18px; fill: #1d9bf0; stroke: var(--ln); stroke-width: 1.2; }
   .online-badge {
     display: inline-flex; align-items: center; gap: 6px;
-    font: 700 11px 'JetBrains Mono', monospace;
-    background: var(--ok); color: #000;
-    padding: 4px 8px; border: 2px solid var(--ln);
-    box-shadow: var(--sh-sm); text-transform: uppercase;
+    font: 700 11px 'JetBrains Mono', monospace; background: var(--ok); color: #000;
+    padding: 4px 8px; border: 2px solid var(--ln); box-shadow: var(--sh-sm); text-transform: uppercase;
   }
   .online-badge .dot { width: 8px; height: 8px; background: #000; animation: blink 1.2s infinite; }
   @keyframes blink { 50% { opacity: 0.2; } }
@@ -89,10 +76,8 @@
   /* Input Area */
   .input-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
   @media(min-width: 500px) { .input-group { flex-direction: row; } }
-  
   input[type="text"] { flex: 1; padding: 16px; border: var(--bd); background: #fff; font-weight: 700; outline: none; font-family: 'JetBrains Mono', monospace; font-size: 14px; box-shadow: inset 3px 3px 0 rgba(0,0,0,0.05); transition: background 0.2s; width: 100%; }
   input[type="text"]:focus { background: var(--yl); box-shadow: inset 3px 3px 0 rgba(0,0,0,0.15); }
-  
   button { background: var(--ac); color: #fff; border: var(--bd); padding: 16px 28px; font-weight: 700; text-transform: uppercase; cursor: pointer; box-shadow: var(--sh-sm); transition: all 0.1s; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
   button:hover { background: #ff3b14; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #000; }
   button:active { transform: translate(3px, 3px); box-shadow: none; }
@@ -102,86 +87,33 @@
   #result { display: none; margin-top: 24px; animation: slideUp 0.3s ease; }
   @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-  /* Kotak Hasil */
   .result-card { border: var(--bd); background: #fff; box-shadow: var(--sh-sm); padding: 16px; margin-bottom: 20px; width: 100%; }
-  
-  /* Header Atas (Judul/Deskripsi) */
   .top-title { font: 700 16px 'Space Grotesk', sans-serif; text-transform: uppercase; text-align: center; margin-bottom: 20px; border-bottom: 2px dashed var(--ln); padding-bottom: 12px; word-break: break-word;}
   
   /* Item Download */
   .dl-item { border: var(--bd); margin-bottom: 16px; background: #fff; box-shadow: var(--sh-sm); width: 100%; overflow: hidden; }
-  
-  /* 🚨 PERBAIKAN LAYOUT HEADER (ANTI-KELUAR KOTAK) */
-  .dl-head { 
-    display: flex; 
-    flex-wrap: wrap; /* Biar tombol turun ke bawah kalau ga muat */
-    justify-content: space-between; 
-    align-items: center; 
-    padding: 12px; 
-    background: var(--bg); 
-    border-bottom: 2px solid var(--ln); 
-    gap: 10px; 
-  }
-  .dl-info { 
-    display: flex; 
-    align-items: center; 
-    gap: 10px; 
-    flex: 1 1 auto; /* Biar teksnya nyesuain sisa ruang */
-    min-width: 0; 
-  }
+  .dl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg); border-bottom: 2px solid var(--ln); gap: 10px; }
+  .dl-info { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; }
   .dl-icon { width: 24px; height: 24px; background: var(--ac); display: grid; place-items: center; color: #fff; flex-shrink: 0; }
   .dl-icon svg { width: 14px; height: 14px; fill: currentColor; }
-  .dl-text { 
-    font: 700 12px 'JetBrains Mono', monospace; 
-    text-transform: uppercase; 
-    line-height: 1.2; 
-    word-break: break-word; /* Biar teks panjang turun ke bawah */
-  }
+  .dl-text { font: 700 12px 'JetBrains Mono', monospace; text-transform: uppercase; line-height: 1.2; word-break: break-word; }
   
-  /* Tombol Aksi (Download & Copy) */
-  .dl-actions { 
-    display: flex; 
-    gap: 8px; 
-    flex-shrink: 0; /* Biar tombol ga ikut mengecil */
-  }
-  .action-btn { 
-    width: 36px; height: 36px; 
-    background: #fff; border: 2px solid var(--ln); 
-    box-shadow: 2px 2px 0 var(--ln); 
-    display: grid; place-items: center; cursor: pointer; 
-    transition: all 0.1s; 
-  }
+  .dl-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .action-btn { width: 36px; height: 36px; background: #fff; border: 2px solid var(--ln); box-shadow: 2px 2px 0 var(--ln); display: grid; place-items: center; cursor: pointer; transition: all 0.1s; }
   .action-btn:hover { background: var(--yl); }
   .action-btn:active { transform: translate(2px, 2px); box-shadow: none; }
   .action-btn svg { width: 18px; height: 18px; stroke: var(--ln); stroke-width: 2.5; fill: none; stroke-linecap: square; }
   
-  /* Media Player Box */
   .media-box { padding: 12px; display: flex; justify-content: center; background: #000; width: 100%; }
   
-  video { 
-    width: 100%; 
-    max-width: 280px; 
-    max-height: 400px;
-    object-fit: contain; 
-    background: #000;
-    border: 1px solid #333;
-  }
-  
-  .audio-player {
-    width: 100%;
-    background: var(--yl);
-    border: 2px solid var(--ln);
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  video { width: 100%; max-width: 280px; max-height: 400px; object-fit: contain; background: #000; border: 1px solid #333; }
+  .media-box img { width: 100%; max-width: 280px; max-height: 400px; object-fit: contain; border: 1px solid #333; background: #000; display: block; }
+  .audio-player { width: 100%; background: var(--yl); border: 2px solid var(--ln); padding: 10px; display: flex; align-items: center; gap: 10px; }
   .audio-player audio { width: 100%; height: 40px; outline: none; }
   
   .loader { display: none; text-align: center; font: 700 14px 'JetBrains Mono', monospace; margin: 24px 0; text-transform: uppercase;}
   .error-msg { display: none; background: #ffcccc; border: var(--bd); padding: 16px; font: 700 13px 'JetBrains Mono', monospace; color: #000; margin-top: 24px; text-align: center; box-shadow: var(--sh-sm); text-transform: uppercase; }
 
-  /* Responsif buat HP kecil */
   @media (max-width: 400px) {
     .box { padding: 15px; }
     .dl-head { flex-direction: column; align-items: flex-start; }
@@ -193,7 +125,6 @@
 
 <div class="box">
   
-  <!-- BRANDING IQBALDEV -->
   <div class="brand-top">
     <div class="brand-left">
       <div class="avatar">
@@ -256,24 +187,44 @@ async function prosesDownload() {
         html += `<div class="top-title">${topTitle}</div>`;
       }
 
+      // PISAHIN DATA: Visual (Video/Foto) dan Audio
+      let visualItems = [];
+      let audioItems = [];
+
       data.downloads.forEach((item) => {
+        let lowerType = item.type.toLowerCase();
         
-        let isAudio = item.type.toLowerCase().includes('audio');
-        
-        // FILTER HAPUS WATERMARK
-        if (item.type.toLowerCase().includes('watermark') && !item.type.toLowerCase().includes('no_watermark')) {
+        // Skip watermark
+        if (lowerType.includes('watermark') && !lowerType.includes('no_watermark')) {
             return; 
         }
 
-        // Bersihin nama tipe (Contoh: "hd_no_watermark" jadi "HD NO WATERMARK")
+        if (lowerType.includes('audio')) {
+            audioItems.push(item);
+        } else {
+            visualItems.push(item);
+        }
+      });
+
+      // FUNGSI BIKIN KOTAK HTML
+      const renderItem = (item) => {
+        let lowerType = item.type.toLowerCase();
+        let isAudio = lowerType.includes('audio');
+        let isImage = lowerType.includes('image') || lowerType.includes('photo') || lowerType.includes('gambar') || lowerType.includes('jpg') || lowerType.includes('png') || lowerType.includes('jpeg');
+
         let label = item.type.replace(/download/ig, '').replace(/[\(\)\_]/g, ' ').trim().toUpperCase();
         if(!label) label = 'MEDIA';
 
-        let iconSvg = isAudio 
-          ? `<svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`
-          : `<svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM15 16H5V8h10v8z"/></svg>`;
+        let iconSvg = '';
+        if (isAudio) {
+          iconSvg = `<svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`;
+        } else if (isImage) {
+          iconSvg = `<svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>`;
+        } else {
+          iconSvg = `<svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM15 16H5V8h10v8z"/></svg>`;
+        }
 
-        html += `
+        let htmlStr = `
           <div class="dl-item">
             <div class="dl-head">
               <div class="dl-info">
@@ -292,8 +243,10 @@ async function prosesDownload() {
             <div class="media-box">
         `;
 
-        if (isAudio) {
-          html += `
+        if (isImage) {
+          htmlStr += `<img src="${item.url}" alt="${label}">`;
+        } else if (isAudio) {
+          htmlStr += `
             <div class="audio-player">
               <audio controls>
                 <source src="${item.url}" type="audio/mpeg">
@@ -301,17 +254,28 @@ async function prosesDownload() {
             </div>
           `;
         } else {
-          html += `
+          htmlStr += `
             <video controls playsinline poster="${data.thumbnail || ''}">
               <source src="${item.url}" type="video/mp4">
             </video>
           `;
         }
 
-        html += `
+        htmlStr += `
             </div>
           </div>
         `;
+        return htmlStr;
+      };
+
+      // TAMPILIN: Video/Foto Dulu (Atas)
+      visualItems.forEach(item => {
+        html += renderItem(item);
+      });
+
+      // TAMPILIN: Audio Kemudian (Bawah)
+      audioItems.forEach(item => {
+        html += renderItem(item);
       });
 
       html += `</div>`;
