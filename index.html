@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Downloader — IqbalDev</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { 
+    --bg: #f4f2ec; 
+    --cd: #ffffff; 
+    --fg: #000000;
+    --mut: #333333;
+    --ln: #000000; 
+    --ac: #ff4d28; 
+    --yl: #ffde00; 
+    --ok: #00c853;
+    --sh: 6px 6px 0px #000000; 
+    --sh-sm: 3px 3px 0px #000000; 
+    --bd: 2.5px solid #000000; 
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Space Grotesk', sans-serif; border-radius: 0 !important; }
+  
+  body { 
+    background: var(--bg); 
+    background-image: radial-gradient(var(--ln) 1px, transparent 1px); 
+    background-size: 24px 24px; 
+    padding: 20px; color: var(--fg); 
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden; /* Cegah layar geser ke kanan */
+  }
+  
+  .box { 
+    max-width: 600px; 
+    width: 100%;
+    margin-top: 20px; 
+    background: var(--cd); 
+    border: var(--bd); 
+    box-shadow: var(--sh); 
+    padding: 30px; 
+  }
+
+  /* --- HEADER BRANDING IQBALDEV --- */
+  .brand-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    border-bottom: 2px dashed var(--ln);
+    padding-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-left { display: flex; align-items: center; gap: 12px; }
+  
+  .avatar {
+    width: 46px; height: 46px;
+    background: var(--ac); color: #fff;
+    border: var(--bd); box-shadow: var(--sh-sm);
+    display: grid; place-items: center;
+    font: 700 18px 'JetBrains Mono', monospace;
+    overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  
+  .brand-name {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.5px;
+  }
+  .vf { width: 18px; height: 18px; fill: #1d9bf0; stroke: var(--ln); stroke-width: 1.2; }
+  .online-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font: 700 11px 'JetBrains Mono', monospace;
+    background: var(--ok); color: #000;
+    padding: 4px 8px; border: 2px solid var(--ln);
+    box-shadow: var(--sh-sm); text-transform: uppercase;
+  }
+  .online-badge .dot { width: 8px; height: 8px; background: #000; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: 0.2; } }
+
+  /* --- HEADER TEKS --- */
+  .header { margin-bottom: 24px; }
+  h1 { font-size: 32px; text-transform: uppercase; font-weight: 700; letter-spacing: -1px; line-height: 1.1; margin-bottom: 8px; }
+  .sub { font: 700 12px 'JetBrains Mono', monospace; color: var(--mut); text-transform: uppercase; background: var(--yl); display: inline-block; padding: 4px 8px; border: 2px solid var(--ln); box-shadow: var(--sh-sm); }
+  
+  /* Input Area */
+  .input-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  @media(min-width: 500px) { .input-group { flex-direction: row; } }
+  
+  input[type="text"] { flex: 1; padding: 16px; border: var(--bd); background: #fff; font-weight: 700; outline: none; font-family: 'JetBrains Mono', monospace; font-size: 14px; box-shadow: inset 3px 3px 0 rgba(0,0,0,0.05); transition: background 0.2s; width: 100%; }
+  input[type="text"]:focus { background: var(--yl); box-shadow: inset 3px 3px 0 rgba(0,0,0,0.15); }
+  
+  button { background: var(--ac); color: #fff; border: var(--bd); padding: 16px 28px; font-weight: 700; text-transform: uppercase; cursor: pointer; box-shadow: var(--sh-sm); transition: all 0.1s; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+  button:hover { background: #ff3b14; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #000; }
+  button:active { transform: translate(3px, 3px); box-shadow: none; }
+  button:disabled { background: #ccc; color: #666; cursor: not-allowed; box-shadow: none; transform: translate(3px, 3px); }
+
+  /* Result Area */
+  #result { display: none; margin-top: 24px; animation: slideUp 0.3s ease; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* Kotak Hasil */
+  .result-card { border: var(--bd); background: #fff; box-shadow: var(--sh-sm); padding: 16px; margin-bottom: 20px; width: 100%; }
+  
+  /* Header Atas (Judul/Deskripsi) */
+  .top-title { font: 700 16px 'Space Grotesk', sans-serif; text-transform: uppercase; text-align: center; margin-bottom: 20px; border-bottom: 2px dashed var(--ln); padding-bottom: 12px; word-break: break-word;}
+  
+  /* Item Download */
+  .dl-item { border: var(--bd); margin-bottom: 16px; background: #fff; box-shadow: var(--sh-sm); width: 100%; overflow: hidden; }
+  
+  /* 🚨 PERBAIKAN LAYOUT HEADER (ANTI-KELUAR KOTAK) */
+  .dl-head { 
+    display: flex; 
+    flex-wrap: wrap; /* Biar tombol turun ke bawah kalau ga muat */
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px; 
+    background: var(--bg); 
+    border-bottom: 2px solid var(--ln); 
+    gap: 10px; 
+  }
+  .dl-info { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    flex: 1 1 auto; /* Biar teksnya nyesuain sisa ruang */
+    min-width: 0; 
+  }
+  .dl-icon { width: 24px; height: 24px; background: var(--ac); display: grid; place-items: center; color: #fff; flex-shrink: 0; }
+  .dl-icon svg { width: 14px; height: 14px; fill: currentColor; }
+  .dl-text { 
+    font: 700 12px 'JetBrains Mono', monospace; 
+    text-transform: uppercase; 
+    line-height: 1.2; 
+    word-break: break-word; /* Biar teks panjang turun ke bawah */
+  }
+  
+  /* Tombol Aksi (Download & Copy) */
+  .dl-actions { 
+    display: flex; 
+    gap: 8px; 
+    flex-shrink: 0; /* Biar tombol ga ikut mengecil */
+  }
+  .action-btn { 
+    width: 36px; height: 36px; 
+    background: #fff; border: 2px solid var(--ln); 
+    box-shadow: 2px 2px 0 var(--ln); 
+    display: grid; place-items: center; cursor: pointer; 
+    transition: all 0.1s; 
+  }
+  .action-btn:hover { background: var(--yl); }
+  .action-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+  .action-btn svg { width: 18px; height: 18px; stroke: var(--ln); stroke-width: 2.5; fill: none; stroke-linecap: square; }
+  
+  /* Media Player Box */
+  .media-box { padding: 12px; display: flex; justify-content: center; background: #000; width: 100%; }
+  
+  video { 
+    width: 100%; 
+    max-width: 280px; 
+    max-height: 400px;
+    object-fit: contain; 
+    background: #000;
+    border: 1px solid #333;
+  }
+  
+  .audio-player {
+    width: 100%;
+    background: var(--yl);
+    border: 2px solid var(--ln);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .audio-player audio { width: 100%; height: 40px; outline: none; }
+  
+  .loader { display: none; text-align: center; font: 700 14px 'JetBrains Mono', monospace; margin: 24px 0; text-transform: uppercase;}
+  .error-msg { display: none; background: #ffcccc; border: var(--bd); padding: 16px; font: 700 13px 'JetBrains Mono', monospace; color: #000; margin-top: 24px; text-align: center; box-shadow: var(--sh-sm); text-transform: uppercase; }
+
+  /* Responsif buat HP kecil */
+  @media (max-width: 400px) {
+    .box { padding: 15px; }
+    .dl-head { flex-direction: column; align-items: flex-start; }
+    .dl-actions { width: 100%; justify-content: flex-end; }
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  
+  <!-- BRANDING IQBALDEV -->
+  <div class="brand-top">
+    <div class="brand-left">
+      <div class="avatar">
+        <img src="https://clooud.my.id/uploder/uploads/vpuzUn.jpg" alt="IqbalDev" onerror="this.style.display='none'; this.parentElement.innerText='IQ';">
+      </div>
+      <div class="brand-name">
+        IqbalDev
+        <svg class="vf" viewBox="0 0 24 24"><polygon points="12.00,1.00 14.36,3.21 17.50,2.47 18.43,5.57 21.53,6.50 20.79,9.64 23.00,12.00 20.79,14.36 21.53,17.50 18.43,18.43 17.50,21.53 14.36,20.79 12.00,23.00 9.64,20.79 6.50,21.53 5.57,18.43 2.47,17.50 3.21,14.36 1.00,12.00 3.21,9.64 2.47,6.50 5.57,5.57 6.50,2.47 9.64,3.21"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+      </div>
+    </div>
+    <div class="online-badge"><div class="dot"></div> Online</div>
+  </div>
+
+  <div class="header">
+    <h1>All Downloader</h1>
+    <div class="sub">Tembak Link Apa Aja</div>
+  </div>
+  
+  <div class="input-group">
+    <input type="text" id="urlInput" placeholder="Tempel link di sini..." autocomplete="off">
+    <button onclick="prosesDownload()" id="btnGo">Proses</button>
+  </div>
+
+  <div class="loader" id="loader">Mengambil data...</div>
+  <div class="error-msg" id="errorMsg"></div>
+  
+  <div id="result"></div>
+</div>
+
+<script>
+async function prosesDownload() {
+  const url = document.getElementById('urlInput').value.trim();
+  const resDiv = document.getElementById('result');
+  const btn = document.getElementById('btnGo');
+  const loader = document.getElementById('loader');
+  const errMsg = document.getElementById('errorMsg');
+  
+  if(!url) { alert('Masukin linknya dulu bre!'); return; }
+  
+  btn.disabled = true;
+  btn.innerText = 'Loading...';
+  resDiv.style.display = 'none';
+  errMsg.style.display = 'none';
+  loader.style.display = 'block';
+  
+  try {
+    const response = await fetch(`https://api.nexadev.my.id/api/aio?url=${encodeURIComponent(url)}`);
+    const data = await response.json();
+    loader.style.display = 'none';
+
+    if(data.status && data.downloads) {
+      
+      let topTitle = data.title;
+      if (!topTitle || topTitle === 'null') topTitle = data.description;
+      if (!topTitle || topTitle === 'null') topTitle = ''; 
+
+      let html = `<div class="result-card">`;
+      
+      if (topTitle) {
+        html += `<div class="top-title">${topTitle}</div>`;
+      }
+
+      data.downloads.forEach((item) => {
+        
+        let isAudio = item.type.toLowerCase().includes('audio');
+        
+        // FILTER HAPUS WATERMARK
+        if (item.type.toLowerCase().includes('watermark') && !item.type.toLowerCase().includes('no_watermark')) {
+            return; 
+        }
+
+        // Bersihin nama tipe (Contoh: "hd_no_watermark" jadi "HD NO WATERMARK")
+        let label = item.type.replace(/download/ig, '').replace(/[\(\)\_]/g, ' ').trim().toUpperCase();
+        if(!label) label = 'MEDIA';
+
+        let iconSvg = isAudio 
+          ? `<svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`
+          : `<svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4zM15 16H5V8h10v8z"/></svg>`;
+
+        html += `
+          <div class="dl-item">
+            <div class="dl-head">
+              <div class="dl-info">
+                <div class="dl-icon">${iconSvg}</div>
+                <div class="dl-text">${label}</div>
+              </div>
+              <div class="dl-actions">
+                <a href="${item.url}" target="_blank" class="action-btn" title="Download">
+                  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                </a>
+                <button onclick="copyLink('${item.url}', this)" class="action-btn" title="Copy Link">
+                  <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="media-box">
+        `;
+
+        if (isAudio) {
+          html += `
+            <div class="audio-player">
+              <audio controls>
+                <source src="${item.url}" type="audio/mpeg">
+              </audio>
+            </div>
+          `;
+        } else {
+          html += `
+            <video controls playsinline poster="${data.thumbnail || ''}">
+              <source src="${item.url}" type="video/mp4">
+            </video>
+          `;
+        }
+
+        html += `
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      resDiv.innerHTML = html;
+      resDiv.style.display = 'block';
+
+    } else {
+      errMsg.innerText = 'Gagal: ' + (data.message || 'URL tidak valid atau API error.');
+      errMsg.style.display = 'block';
+    }
+
+  } catch (error) {
+    loader.style.display = 'none';
+    errMsg.innerText = 'Error koneksi: ' + error.message;
+    errMsg.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'Proses';
+  }
+}
+
+function copyLink(text, btnElement) {
+  navigator.clipboard.writeText(text).then(() => {
+    const originalHTML = btnElement.innerHTML;
+    btnElement.innerHTML = `<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>`;
+    btnElement.style.background = '#00c853';
+    setTimeout(() => {
+      btnElement.innerHTML = originalHTML;
+      btnElement.style.background = '#fff';
+    }, 2000);
+  }).catch(err => {
+    alert('Gagal copy link: ' + err);
+  });
+}
+</script>
+</body>
+</html>
