@@ -3,210 +3,415 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f0f2f7">
 <title>All Downloader — IqbalDev</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-  :root { 
-    --bg: #f4f2ec; 
-    --cd: #ffffff; 
-    --fg: #000000;
-    --mut: #333333;
-    --ln: #000000; 
-    --ac: #ff4d28; 
-    --yl: #ffde00; 
-    --ok: #00c853;
-    --sh: 6px 6px 0px #000000; 
-    --sh-sm: 3px 3px 0px #000000; 
-    --bd: 2.5px solid #000000; 
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Space Grotesk', sans-serif; border-radius: 0 !important; }
-  
-  body { 
-    background: var(--bg); 
-    background-image: radial-gradient(var(--ln) 1px, transparent 1px); 
-    background-size: 24px 24px; 
-    padding: 20px; color: var(--fg); 
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    overflow-x: hidden;
-  }
-  
-  .box { 
-    max-width: 600px; 
-    width: 100%;
-    margin-top: 20px; 
-    background: var(--cd); 
-    border: var(--bd); 
-    box-shadow: var(--sh); 
-    padding: 30px; 
-  }
+:root{
+  --bg:#f0f2f7; --cd:#ffffff; --in:#ffffff; --fg:#111111; --mut:#3a3a3a;
+  --ln:#111111; --ac:#2f7bff; --ac2:#1b4fd6; --yl:#dfe6f5; --ok:#22b573;
+  --sh:5px 5px 0 #111111; --sh-sm:2px 2px 0 #111111; --bd:2.5px solid #111111;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-soft:cubic-bezier(.25,.8,.25,1);
+}
+:root.d{
+  --bg:#0c0f16; --cd:#151a24; --in:#11151e; --fg:#f4f4f4; --mut:#c2c2cc;
+  --ln:#f4f4f4; --ac:#4d9dff; --ac2:#2b6fe0; --yl:#202838; --ok:#25e07f;
+  --sh:5px 5px 0 #f4f4f4; --sh-sm:2px 2px 0 #f4f4f4; --bd:2.5px solid #f4f4f4;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(var(--ln) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--fg);
+  font:500 13.5px/1.55 "Space Grotesk",system-ui,-apple-system,sans-serif;
+  padding:0 16px 56px;
+  min-height:100vh;
+  overflow-x:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+main{max-width:640px;width:100%;margin:0 auto}
+a{color:inherit}
+p{color:var(--mut);word-break:break-word}
+svg.ico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:square;stroke-linejoin:miter;flex:none;overflow:visible;transition:transform .45s var(--ease),stroke .25s var(--ease-soft)}
 
-  /* --- HEADER BRANDING IQBALDEV --- */
-  .brand-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-bottom: 24px; border-bottom: 2px dashed var(--ln); padding-bottom: 16px; flex-wrap: wrap;
-  }
-  .brand-left { display: flex; align-items: center; gap: 12px; }
-  .avatar {
-    width: 46px; height: 46px; background: var(--ac); color: #fff;
-    border: var(--bd); box-shadow: var(--sh-sm); display: grid; place-items: center;
-    font: 700 18px 'JetBrains Mono', monospace; overflow: hidden;
-  }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .brand-name {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.5px;
-  }
-  .vf { width: 18px; height: 18px; fill: #1d9bf0; stroke: var(--ln); stroke-width: 1.2; }
-  .online-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    font: 700 11px 'JetBrains Mono', monospace; background: var(--ok); color: #000;
-    padding: 4px 8px; border: 2px solid var(--ln); box-shadow: var(--sh-sm); text-transform: uppercase;
-  }
-  .online-badge .dot { width: 8px; height: 8px; background: #000; animation: blink 1.2s infinite; }
-  @keyframes blink { 50% { opacity: 0.2; } }
+@keyframes pl{50%{opacity:.2}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.18) rotate(-6deg)}100%{transform:scale(1)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes svsp{to{transform:rotate(360deg)}}
 
-  /* --- HEADER TEKS --- */
-  .header { margin-bottom: 24px; }
-  h1 { font-size: 32px; text-transform: uppercase; font-weight: 700; letter-spacing: -1px; line-height: 1.1; margin-bottom: 8px; }
-  .sub { font: 700 12px 'JetBrains Mono', monospace; color: var(--mut); text-transform: uppercase; background: var(--yl); display: inline-block; padding: 4px 8px; border: 2px solid var(--ln); box-shadow: var(--sh-sm); }
-  
-  /* Input Area */
-  .input-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
-  @media(min-width: 500px) { .input-group { flex-direction: row; } }
-  input[type="text"] { flex: 1; padding: 16px; border: var(--bd); background: #fff; font-weight: 700; outline: none; font-family: 'JetBrains Mono', monospace; font-size: 14px; box-shadow: inset 3px 3px 0 rgba(0,0,0,0.05); transition: background 0.2s; width: 100%; }
-  input[type="text"]:focus { background: var(--yl); box-shadow: inset 3px 3px 0 rgba(0,0,0,0.15); }
-  button { background: var(--ac); color: #fff; border: var(--bd); padding: 16px 28px; font-weight: 700; text-transform: uppercase; cursor: pointer; box-shadow: var(--sh-sm); transition: all 0.1s; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
-  button:hover { background: #ff3b14; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #000; }
-  button:active { transform: translate(3px, 3px); box-shadow: none; }
-  button:disabled { background: #ccc; color: #666; cursor: not-allowed; box-shadow: none; transform: translate(3px, 3px); }
+/* ===== VERIFIED — sparkle ===== */
+@keyframes vf-glow{
+  0%,100%{filter:drop-shadow(0 0 1px rgba(47,123,255,.4))}
+  50%{filter:drop-shadow(0 0 6px rgba(47,123,255,.95))}
+}
+@keyframes vf-breathe{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+@keyframes vf-blink{
+  0%,100%{opacity:0}
+  10%,40%{opacity:1}
+  50%,90%{opacity:0}
+}
 
-  /* Result Area */
-  #result { display: none; margin-top: 24px; animation: slideUp 0.3s ease; }
-  @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* ===== TOP BAR ===== */
+.top{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 16px;background:var(--cd);border:var(--bd);box-shadow:var(--sh);
+  margin:16px 0 22px;
+}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.5px;margin-right:auto}
+.brand .dot{
+  width:13px;height:13px;background:var(--ac);border:2px solid var(--ln);box-shadow:var(--sh-sm);
+  transition:transform .5s var(--ease),background .3s var(--ease-soft);
+  display:inline-block;
+}
+.brand:hover .dot{transform:rotate(180deg) scale(1.2);background:var(--ac2)}
+.brand:hover .brand-text{letter-spacing:1.5px}
+.brand-text{display:inline-block;transition:letter-spacing .45s var(--ease)}
+.st{display:inline-flex;align-items:center;gap:6px;font:700 11.5px "JetBrains Mono",monospace;text-transform:uppercase;padding:4px 8px;border:2px solid var(--ln);background:var(--ok);color:#06230f}
+.st i{width:8px;height:8px;background:#06230f;animation:pl 1.5s infinite}
+.ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:34px;min-width:34px;padding:0 11px;
+  border:var(--bd);background:var(--cd);color:var(--fg);
+  font:700 12px "Space Grotesk",sans-serif;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;box-shadow:var(--sh-sm);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .25s var(--ease-soft),color .25s var(--ease-soft);
+  overflow:hidden;
+}
+.ghost svg.ico{transition:transform .55s var(--ease)}
+.ghost:hover{background:var(--ac);color:#fff}
+.ghost:hover svg.ico{transform:rotate(180deg)}
+.ghost:active{transform:translate(2px,2px);box-shadow:none}
+.ghost:active svg.ico{transform:rotate(360deg) scale(.85)}
 
-  .result-card { border: var(--bd); background: #fff; box-shadow: var(--sh-sm); padding: 16px; margin-bottom: 20px; width: 100%; }
-  .top-title { font: 700 16px 'Space Grotesk', sans-serif; text-transform: uppercase; text-align: center; margin-bottom: 20px; border-bottom: 2px dashed var(--ln); padding-bottom: 12px; word-break: break-word;}
-  
-  /* Item Download */
-  .dl-item { border: var(--bd); margin-bottom: 16px; background: #fff; box-shadow: var(--sh-sm); width: 100%; overflow: hidden; }
-  .dl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 12px; background: var(--bg); border-bottom: 2px solid var(--ln); gap: 10px; }
-  .dl-info { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; }
-  .dl-icon { width: 24px; height: 24px; background: var(--ac); display: grid; place-items: center; color: #fff; flex-shrink: 0; }
-  .dl-icon svg { width: 14px; height: 14px; fill: currentColor; }
-  .dl-text { font: 700 12px 'JetBrains Mono', monospace; text-transform: uppercase; line-height: 1.2; word-break: break-word; }
-  
-  .dl-actions { display: flex; gap: 8px; flex-shrink: 0; }
-  .action-btn { width: 36px; height: 36px; background: #fff; border: 2px solid var(--ln); box-shadow: 2px 2px 0 var(--ln); display: grid; place-items: center; cursor: pointer; transition: all 0.1s; }
-  .action-btn:hover { background: var(--yl); }
-  .action-btn:active { transform: translate(2px, 2px); box-shadow: none; }
-  .action-btn svg { width: 18px; height: 18px; stroke: var(--ln); stroke-width: 2.5; fill: none; stroke-linecap: square; }
-  
-  .media-box { padding: 12px; display: flex; justify-content: center; background: #000; width: 100%; }
-  
-  video { width: 100%; max-width: 280px; max-height: 400px; object-fit: contain; background: #000; border: 1px solid #333; }
-  .media-box img { width: 100%; max-width: 280px; max-height: 400px; object-fit: contain; border: 1px solid #333; background: #000; display: block; }
-  .audio-player { width: 100%; background: var(--yl); border: 2px solid var(--ln); padding: 10px; display: flex; align-items: center; gap: 10px; }
-  .audio-player audio { width: 100%; height: 40px; outline: none; }
-  
-  .loader { display: none; text-align: center; font: 700 14px 'JetBrains Mono', monospace; margin: 24px 0; text-transform: uppercase;}
-  .error-msg { display: none; background: #ffcccc; border: var(--bd); padding: 16px; font: 700 13px 'JetBrains Mono', monospace; color: #000; margin-top: 24px; text-align: center; box-shadow: var(--sh-sm); text-transform: uppercase; }
+/* ===== PANEL ===== */
+.pn{background:var(--cd);border:var(--bd);box-shadow:var(--sh);padding:22px;margin-bottom:20px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero-left{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar-box{
+  width:56px;height:56px;border:var(--bd);background:var(--ac);
+  box-shadow:var(--sh-sm);flex:none;position:relative;overflow:hidden;
+  transition:transform .45s var(--ease),box-shadow .35s var(--ease);
+}
+.avatar-box:hover{transform:scale(1.08) rotate(-3deg);box-shadow:4px 4px 0 var(--ln)}
+.avatar-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s var(--ease)}
+.avatar-box:hover img{transform:scale(1.12)}
+.hero h1{font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;line-height:1.15;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.hero p{font:600 12px "JetBrains Mono",monospace;margin-top:4px}
+.tag-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;
+  border:2px solid var(--ln);background:var(--ac);color:#fff;
+  font:700 11.5px "JetBrains Mono",monospace;text-transform:uppercase;box-shadow:var(--sh-sm);
+  flex:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.tag-pill:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ln)}
+.tag-pill:hover svg.ico{transform:scale(1.25) rotate(-12deg)}
 
-  @media (max-width: 400px) {
-    .box { padding: 15px; }
-    .dl-head { flex-direction: column; align-items: flex-start; }
-    .dl-actions { width: 100%; justify-content: flex-end; }
-  }
+/* ===== VERIFIED ===== */
+.vf{
+  display:inline-block;width:.8em;height:.8em;margin-left:7px;vertical-align:-.1em;flex:none;
+  fill:#2f7bff;stroke:var(--ln);stroke-width:1.2;stroke-linejoin:miter;overflow:visible;
+  transform-origin:50% 50%;
+  animation:vf-glow 2.4s ease-in-out infinite, vf-breathe 3.2s ease-in-out infinite;
+}
+.vf-wrap{position:relative;display:inline-block;line-height:0}
+.vf-wrap .spark{
+  position:absolute;inset:-2px;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 6%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 88% 6%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 98% 50%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 75% 94%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 25% 94%, #fff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 2% 50%, #fff 0 1.2px, transparent 1.8px);
+  animation:vf-blink 2.2s linear infinite;
+  mix-blend-mode:screen;
+}
+.vf-wrap .spark.b{animation-delay:1.1s}
+
+/* ===== SEC LABEL ===== */
+.sec-line{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec{
+  font:700 12px "JetBrains Mono",monospace;background:var(--fg);color:var(--cd);
+  display:inline-block;padding:4px 10px;letter-spacing:.5px;
+  text-transform:uppercase;border:2px solid var(--ln);
+}
+.sec-line .line{flex:1;height:2.5px;background:var(--ln)}
+
+/* ===== INPUT ===== */
+.input-group{display:flex;flex-direction:column;gap:12px}
+@media(min-width:500px){.input-group{flex-direction:row}}
+input[type="text"]{
+  flex:1;padding:15px 16px;border:var(--bd);background:var(--in);color:var(--fg);
+  font:700 13.5px "JetBrains Mono",monospace;outline:none;
+  box-shadow:inset 3px 3px 0 rgba(0,0,0,.06);
+  transition:background .25s var(--ease-soft),box-shadow .25s var(--ease-soft),border-color .25s;
+  width:100%;
+}
+input[type="text"]:focus{background:var(--yl);box-shadow:inset 3px 3px 0 rgba(0,0,0,.14)}
+input[type="text"]::placeholder{color:var(--mut);opacity:.75}
+.btn-main{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 26px;border:var(--bd);background:var(--ac);color:#fff;
+  font:700 13px "JetBrains Mono",monospace;text-transform:uppercase;cursor:pointer;
+  box-shadow:var(--sh-sm);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),filter .25s var(--ease-soft),background .25s var(--ease-soft);
+}
+.btn-main:hover{filter:brightness(1.08);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ln)}
+.btn-main:active{transform:translate(3px,3px);box-shadow:none;transition-duration:.08s}
+.btn-main:disabled{background:#9aa3b2;color:#e8e8e8;cursor:not-allowed;box-shadow:none;transform:translate(3px,3px);filter:none}
+.btn-main:disabled:hover{transform:translate(3px,3px);box-shadow:none}
+
+/* ===== LOADER & ERROR ===== */
+.loader{
+  display:none;text-align:center;font:700 13px "JetBrains Mono",monospace;
+  margin:22px 0;text-transform:uppercase;color:var(--fg);
+}
+.loader .sp{
+  display:inline-block;width:26px;height:26px;border:3px solid var(--ln);
+  background:var(--ac);margin-right:10px;vertical-align:middle;
+  animation:svsp 1s steps(4) infinite;
+}
+.error-msg{
+  display:none;background:var(--ac2);border:var(--bd);padding:16px;
+  font:700 12.5px "JetBrains Mono",monospace;color:#fff;margin-top:20px;
+  text-align:center;box-shadow:var(--sh-sm);text-transform:uppercase;word-break:break-word;
+}
+
+/* ===== RESULT ===== */
+#result{display:none;margin-top:22px;animation:slideUp .4s var(--ease) both}
+.result-card{border:var(--bd);background:var(--cd);box-shadow:var(--sh);padding:16px;margin-bottom:20px;width:100%}
+.top-title{
+  font:700 16px "Space Grotesk",sans-serif;text-transform:uppercase;text-align:center;
+  margin-bottom:18px;border-bottom:2px dashed var(--ln);padding-bottom:12px;word-break:break-word;
+}
+
+/* ===== DL ITEM (tilt scroll) ===== */
+.dl-item{
+  --p:0;
+  border:var(--bd);margin-bottom:16px;background:var(--cd);box-shadow:var(--sh-sm);
+  width:100%;overflow:hidden;
+  transform-origin:50% 100%;
+  transform:
+    rotateX(calc(var(--p) * 45deg))
+    translateY(calc(var(--p) * -10px))
+    scale(calc(1 - var(--p) * .06));
+  opacity:calc(1 - var(--p) * .4);
+  transition:transform .14s linear,box-shadow .35s var(--ease),opacity .14s linear;
+  will-change:transform,opacity;
+}
+.dl-item:last-child{margin-bottom:0}
+.dl-item:hover{opacity:1;box-shadow:5px 5px 0 var(--ln);transform:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .2s linear}
+.dl-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+  padding:12px;background:var(--bg);border-bottom:2px solid var(--ln);gap:10px;
+}
+.dl-info{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
+.dl-icon{
+  width:28px;height:28px;background:var(--ac);display:grid;place-items:center;color:#fff;
+  flex-shrink:0;border:2px solid var(--ln);box-shadow:var(--sh-sm);
+  transition:transform .45s var(--ease),background .3s var(--ease-soft);
+}
+.dl-icon svg{width:15px;height:15px;fill:currentColor}
+.dl-item:hover .dl-icon{transform:rotate(-8deg) scale(1.08);background:var(--ac2)}
+.dl-text{font:700 12px "JetBrains Mono",monospace;text-transform:uppercase;line-height:1.2;word-break:break-word}
+.dl-actions{display:flex;gap:8px;flex-shrink:0}
+.action-btn{
+  width:36px;height:36px;background:var(--cd);border:2px solid var(--ln);
+  box-shadow:var(--sh-sm);display:grid;place-items:center;cursor:pointer;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s var(--ease-soft);
+  color:var(--fg);
+}
+.action-btn:hover{background:var(--yl);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ln)}
+.action-btn:active{transform:translate(2px,2px);box-shadow:none}
+.action-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:square}
+
+.media-box{padding:12px;display:flex;justify-content:center;background:#000;width:100%}
+video{width:100%;max-width:280px;max-height:400px;object-fit:contain;background:#000;border:1px solid #333;display:block}
+.media-box img{width:100%;max-width:280px;max-height:400px;object-fit:contain;border:1px solid #333;background:#000;display:block}
+.audio-player{width:100%;background:var(--yl);border:2px solid var(--ln);padding:10px;display:flex;align-items:center;gap:10px}
+.audio-player audio{width:100%;height:40px;outline:none}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--d,0ms);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+
+.ft{
+  text-align:center;color:var(--fg);font:700 12px "JetBrains Mono",monospace;text-transform:uppercase;
+  margin-top:26px;padding:11px;border:var(--bd);background:var(--cd);box-shadow:var(--sh-sm);
+}
+
+@media (max-width:400px){
+  .pn{padding:16px}
+  .dl-head{flex-direction:column;align-items:flex-start}
+  .dl-actions{width:100%;justify-content:flex-end}
+  .hero h1{font-size:21px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="vf" viewBox="0 0 24 24"><polygon points="12.00,1.00 14.36,3.21 17.50,2.47 18.43,5.57 21.53,6.50 20.79,9.64 23.00,12.00 20.79,14.36 21.53,17.50 18.43,18.43 17.50,21.53 14.36,20.79 12.00,23.00 9.64,20.79 6.50,21.53 5.57,18.43 2.47,17.50 3.21,14.36 1.00,12.00 3.21,9.64 2.47,6.50 5.57,5.57 6.50,2.47 9.64,3.21"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/></symbol></svg>
 
-<div class="box">
-  
-  <div class="brand-top">
-    <div class="brand-left">
-      <div class="avatar">
-        <img src="https://clooud.my.id/uploder/uploads/vpuzUn.jpg" alt="IqbalDev" onerror="this.style.display='none'; this.parentElement.innerText='IQ';">
+<main>
+  <header class="top">
+    <a class="brand" href="#"><span class="dot"></span><span class="brand-text">IqbalDev</span></a>
+    <span class="st"><i></i><span>Online</span></span>
+    <button class="ghost" id="theme" aria-label="Ganti Tema"><i data-lucide="sun"></i></button>
+  </header>
+
+  <section class="pn rv">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="avatar-box"><img src="https://clooud.my.id/uploder/uploads/vpuzUn.jpg" alt="IqbalDev" onerror="this.remove()"></div>
+        <div>
+          <h1>All Downloader<span class="vf-wrap"><svg class="vf" role="img" aria-label="Akun terverifikasi"><title>Terverifikasi</title><use href="#vf"/></svg><span class="spark"></span><span class="spark b"></span></span></h1>
+          <p>Tembak Link Apa Aja</p>
+        </div>
       </div>
-      <div class="brand-name">
-        IqbalDev
-        <svg class="vf" viewBox="0 0 24 24"><polygon points="12.00,1.00 14.36,3.21 17.50,2.47 18.43,5.57 21.53,6.50 20.79,9.64 23.00,12.00 20.79,14.36 21.53,17.50 18.43,18.43 17.50,21.53 14.36,20.79 12.00,23.00 9.64,20.79 6.50,21.53 5.57,18.43 2.47,17.50 3.21,14.36 1.00,12.00 3.21,9.64 2.47,6.50 5.57,5.57 6.50,2.47 9.64,3.21"/><path d="M7.6 12.4l3.2 3.2 5.8-6.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/></svg>
-      </div>
+      <span class="tag-pill"><i data-lucide="zap"></i>Fast</span>
     </div>
-    <div class="online-badge"><div class="dot"></div> Online</div>
-  </div>
+  </section>
 
-  <div class="header">
-    <h1>All Downloader</h1>
-    <div class="sub">Tembak Link Apa Aja</div>
-  </div>
-  
-  <div class="input-group">
-    <input type="text" id="urlInput" placeholder="Tempel link di sini..." autocomplete="off">
-    <button onclick="prosesDownload()" id="btnGo">Proses</button>
-  </div>
+  <div class="sec-line rv"><span class="sec">Input Link</span><span class="line"></span></div>
 
-  <div class="loader" id="loader">Mengambil data...</div>
+  <section class="pn rv">
+    <div class="input-group">
+      <input type="text" id="urlInput" placeholder="Tempel link di sini..." autocomplete="off">
+      <button class="btn-main" onclick="prosesDownload()" id="btnGo"><i data-lucide="download"></i>Proses</button>
+    </div>
+  </section>
+
+  <div class="loader" id="loader"><span class="sp"></span>Mengambil data...</div>
   <div class="error-msg" id="errorMsg"></div>
-  
+
   <div id="result"></div>
-</div>
+
+  <footer class="ft rv">Iqbal — IqbalDev © 2026</footer>
+</main>
 
 <script>
+const ICN={
+  'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+  'moon':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',
+  'zap':'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  'download':'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>'
+};
+document.querySelectorAll('i[data-lucide]').forEach(el=>{
+  const t=document.createElement('template');
+  t.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'+(ICN[el.dataset.lucide]||'')+'</svg>';
+  const s=t.content.firstChild;
+  s.setAttribute('class','ico');
+  el.replaceWith(s);
+});
+
+/* ===== THEME ===== */
+const btn=document.getElementById('theme');
+const setTheme=d=>{
+  document.documentElement.classList.toggle('d',d);
+  const m=document.querySelector('meta[name=theme-color]');
+  if(m)m.content=d?'#0c0f16':'#f0f2f7';
+  btn.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico">'+(d?ICN.moon:ICN.sun)+'</svg>';
+};
+btn.onclick=()=>{
+  const d=!document.documentElement.classList.contains('d');
+  setTheme(d);
+  try{localStorage.setItem('iq-dl-theme',d?'d':'l')}catch{}
+};
+try{if(localStorage.getItem('iq-dl-theme')==='d')setTheme(true)}catch{}
+
+/* ===== REVEAL ===== */
+(()=>{
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      const el=en.target;
+      if(en.isIntersecting) el.classList.add('in');
+      else el.classList.remove('in');
+    });
+  },{threshold:.1,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+
+/* ===== TILT SCROLL untuk .dl-item ===== */
+(()=>{
+  let cards=[],ticking=false;
+  const refresh=()=>{cards=[...document.querySelectorAll('.dl-item')]};
+  const upd=()=>{
+    ticking=false;
+    const vh=window.innerHeight;
+    const start=vh*0.85, end=vh*0.10;
+    cards.forEach(c=>{
+      const r=c.getBoundingClientRect();
+      const cy=r.top + r.height/2;
+      let p=(start-cy)/(start-end);
+      p=Math.max(0,Math.min(1,p));
+      p=p*p;
+      c.style.setProperty('--p',p.toFixed(3));
+    });
+  };
+  const onScroll=()=>{
+    if(ticking)return;
+    ticking=true;
+    requestAnimationFrame(upd);
+  };
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+
+  // expose untuk dipanggil setelah render
+  window.__refreshTilt=()=>{refresh();upd()};
+})();
+
+/* ===== MAIN DOWNLOAD LOGIC ===== */
 async function prosesDownload() {
   const url = document.getElementById('urlInput').value.trim();
   const resDiv = document.getElementById('result');
   const btn = document.getElementById('btnGo');
   const loader = document.getElementById('loader');
   const errMsg = document.getElementById('errorMsg');
-  
-  if(!url) { alert('Masukin linknya dulu bre!'); return; }
-  
+
+  if(!url){ alert('Masukin linknya dulu bre!'); return; }
+
   btn.disabled = true;
-  btn.innerText = 'Loading...';
+  btn.innerHTML = 'Loading...';
   resDiv.style.display = 'none';
   errMsg.style.display = 'none';
   loader.style.display = 'block';
-  
+
   try {
     const response = await fetch(`https://api.nexadev.my.id/api/aio?url=${encodeURIComponent(url)}`);
     const data = await response.json();
     loader.style.display = 'none';
 
     if(data.status && data.downloads) {
-      
+
       let topTitle = data.title;
       if (!topTitle || topTitle === 'null') topTitle = data.description;
-      if (!topTitle || topTitle === 'null') topTitle = ''; 
+      if (!topTitle || topTitle === 'null') topTitle = '';
 
       let html = `<div class="result-card">`;
-      
-      if (topTitle) {
-        html += `<div class="top-title">${topTitle}</div>`;
-      }
+      if (topTitle) html += `<div class="top-title">${topTitle}</div>`;
 
-      // PISAHIN DATA: Visual (Video/Foto) dan Audio
       let visualItems = [];
       let audioItems = [];
 
       data.downloads.forEach((item) => {
         let lowerType = item.type.toLowerCase();
-        
-        // Skip watermark
-        if (lowerType.includes('watermark') && !lowerType.includes('no_watermark')) {
-            return; 
-        }
-
-        if (lowerType.includes('audio')) {
-            audioItems.push(item);
-        } else {
-            visualItems.push(item);
-        }
+        if (lowerType.includes('watermark') && !lowerType.includes('no_watermark')) return;
+        if (lowerType.includes('audio')) audioItems.push(item);
+        else visualItems.push(item);
       });
 
-      // FUNGSI BIKIN KOTAK HTML
       const renderItem = (item) => {
         let lowerType = item.type.toLowerCase();
         let isAudio = lowerType.includes('audio');
@@ -268,19 +473,15 @@ async function prosesDownload() {
         return htmlStr;
       };
 
-      // TAMPILIN: Video/Foto Dulu (Atas)
-      visualItems.forEach(item => {
-        html += renderItem(item);
-      });
-
-      // TAMPILIN: Audio Kemudian (Bawah)
-      audioItems.forEach(item => {
-        html += renderItem(item);
-      });
+      visualItems.forEach(item => { html += renderItem(item); });
+      audioItems.forEach(item => { html += renderItem(item); });
 
       html += `</div>`;
       resDiv.innerHTML = html;
       resDiv.style.display = 'block';
+
+      // refresh tilt setelah render
+      if(window.__refreshTilt) window.__refreshTilt();
 
     } else {
       errMsg.innerText = 'Gagal: ' + (data.message || 'URL tidak valid atau API error.');
@@ -293,7 +494,7 @@ async function prosesDownload() {
     errMsg.style.display = 'block';
   } finally {
     btn.disabled = false;
-    btn.innerText = 'Proses';
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="ico">'+ICN.download+'</svg>Proses';
   }
 }
 
@@ -301,10 +502,12 @@ function copyLink(text, btnElement) {
   navigator.clipboard.writeText(text).then(() => {
     const originalHTML = btnElement.innerHTML;
     btnElement.innerHTML = `<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>`;
-    btnElement.style.background = '#00c853';
+    btnElement.style.background = '#22b573';
+    btnElement.style.color = '#fff';
     setTimeout(() => {
       btnElement.innerHTML = originalHTML;
-      btnElement.style.background = '#fff';
+      btnElement.style.background = '';
+      btnElement.style.color = '';
     }, 2000);
   }).catch(err => {
     alert('Gagal copy link: ' + err);
